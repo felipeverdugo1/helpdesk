@@ -74,15 +74,4 @@ nslookup dominio.local
 
 ---
 
-## 🔄 Flujo rápido de Git (Apuntes)
-```bash
-# Ver estado de los cambios
-git status   # (o tu alias: gs)
 
-# Agregar cambios y commitear
-git add .
-git commit -m "Agrego apuntes de GPO y DNS"
-
-# Subir al repositorio
-git push
-```
