@@ -90,7 +90,34 @@ Network Card(s):           1 NIC(s) Installed.
                                  [03]: fd17:625c:f037:2:b902:901b:f16:a70f
 Hyper-V Requirements:      A hypervisor has been detected. Features required for Hyper-V will not be displayed.
 
+Al crear un nuevo usuario en tools-> ADU and Computers -> cd -> users ()->new -> user
 
+C:\Users\Administrator>net user marc /domain
+User name                    Marc
+Full Name                    Marc
+Comment
+User's comment
+Country/region code          000 (System Default)
+Account active               Yes
+Account expires              Never
+
+Password last set            19/12/2026 18:49:01
+Password expires             30/1/2027 18:49:01
+Password changeable          20/12/2026 18:49:01
+Password required            Yes
+User may change password     Yes
+
+Workstations allowed         All
+Logon script
+User profile
+Home directory
+Last logon                   Never
+
+Logon hours allowed          All
+
+Local Group Memberships
+Global Group memberships     *Domain Users
+The command completed successfully.
 
 
 
