@@ -1,0 +1,51 @@
+RESUMEN: CARPETAS COMPARTIDAS, PERMISOS Y GRUPOS DE SEGURIDAD (AD)
+
+
+
+1. Carpetas compartidas y principio de mínimo privilegio
+
+- En un entorno corporativo se crea una carpeta raíz y se elimina el grupo Everyone (Todos), dejando únicamente cuentas de administración (o una cuenta de Help Desk) para evitar bloqueos accidentales.
+
+- El acceso se otorga únicamente sobre las subcarpetas específicas que el usuario necesita, nunca sobre la raíz completa.
+
+
+
+2. Permisos de recurso compartido (Share) vs. NTFS (Security)
+
+- Share Permissions: Controlan quién puede entrar a la carpeta a través de la red (Lectura, Cambio o Control Total).
+
+- NTFS Permissions (Security): Controlan qué se puede hacer con los archivos y carpetas en sí (tanto local como por red). Por seguridad, a los usuarios se les suele dar Modify (Modificar) en lugar de Full Control (Control Total), para que trabajen sin poder cambiar permisos ni adueñarse de la carpeta.
+
+- Regla de oro: Cuando alguien accede por red, se combinan ambos permisos y siempre gana el más restrictivo.
+
+- Effective Access (Acceso efectivo): Herramienta integrada en las propiedades avanzadas de seguridad para comprobar exactamente qué permisos reales tiene un usuario o grupo sobre una carpeta.
+
+
+
+3. Rutas UNC y unidades de red mapeadas
+
+- Ruta UNC: Es la dirección de red para acceder a una carpeta compartida con el formato \\nombre-del-servidor\nombre-de-la-carpeta.
+
+- Unidad mapeada (Map Network Drive): Consiste en asignarle una letra de disco local (por ejemplo, Z:) a una ruta UNC para que el usuario la vea como una carpeta fija en Este equipo. En consola se verifica con el comando: net use
+
+- En producción: No se mapean a mano PC por PC; se automatiza con una GPO (Drive Maps) desde Active Directory.
+
+
+
+4. Grupos de seguridad en Active Directory (Buena práctica)
+
+- Nunca conviene asignar permisos usuario por usuario en cada carpeta porque se vuelve inmanejable y propenso a errores.
+
+- Lo correcto es crear un Global Security Group en Active Directory (por ejemplo, uno por área o por carpeta), documentar en el campo Description a qué ruta UNC da acceso, dar permisos de la carpeta al grupo y luego solo agregar o quitar usuarios de ese grupo.
+
+- Actualización de permisos: Cada vez que agregás o sacás a un usuario de un grupo en AD, ese cambio no impacta de inmediato; el usuario debe cerrar sesión y volver a iniciarla (o reiniciar) para que se renueve su ticket de Kerberos.
+
+C:\Users\felipe.FELIPE>net use
+New connections will be remembered.
+
+
+Status       Local     Remote                    Network
+
+-------------------------------------------------------------------------------
+OK           Z:        \\BA-DC-01\Kevin          Microsoft Windows Network
+The command completed successfully.

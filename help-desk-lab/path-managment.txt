@@ -1,0 +1,61 @@
+1. Qué es Patch Management y por qué importa
+
+- Herramientas más usadas: Además de Action1, las opciones más comunes en empresas son NinjaOne, PDQ, SCCM y ManageEngine.
+
+- Objetivos principales: Seguridad, corrección de errores, estabilidad del sistema, nuevas funciones y cumplimiento de auditorías y normativas como SOC 2 Type 2, PCI, ISO 27001 e HIPAA.
+
+
+
+2. Qué tipos de actualizaciones se gestionan
+
+- Sistema Operativo (Windows): Parches de seguridad mensuales (Patch Tuesday), correcciones de vulnerabilidades (CVEs), actualizaciones acumulativas y drivers tanto en Windows Server como en las PCs de los usuarios (Windows 10/11).
+
+- Aplicaciones de terceros (Third-Party Patching): Programas de uso diario como Google Chrome, Edge, Adobe Reader, Zoom, Teams, 7-Zip y Office/Microsoft 365.
+
+
+
+3. Rol de cada servidor vs. Gestión de accesos
+
+- Domain Controller (DC): Se dedica exclusivamente a Active Directory, DNS y políticas (GPOs). Es donde se gestionan identidades, usuarios, grupos y permisos de acceso. Por seguridad y estabilidad, no se instala aquí el software de la empresa ni los entornos de desarrollo.
+
+- Servidores de aplicaciones / archivos / desarrollo: Son servidores o VMs separados (unidos al dominio) donde corre el software de negocio, las bases de datos y los entornos de desarrollo.
+
+
+
+4. Buenas prácticas en producción
+
+- Horarios y reinicios: Las actualizaciones siempre se programan fuera del horario laboral (fines de semana o madrugada) para no interrumpir a los usuarios, evitando reinicios inesperados en el caso de actualizaciones de Windows.
+
+- Despliegue en etapas (piloto): No se parchea toda la empresa de golpe para evitar cientos de tickets si una actualización llega a fallar. El orden recomendado es:
+
+  1. Primero un grupo chico del equipo de IT (3 a 5 personas).
+
+  2. Luego un departamento de confianza (por ejemplo, RR.HH. o Ventas).
+
+  3. Después el resto de los departamentos de a poco.
+
+  4. Por último, los ejecutivos (C-level), coordinando de forma individual con sus asistentes.
+
+
+
+5. Práctica en el lab con Action1
+
+- Instalación del agente: Se descarga el instalador .msi desde la web de Action1 y se instala en la VM de Windows Server 2022.
+
+- Conexión a internet: Para que el equipo aparezca conectado en el panel de Action1, la VM necesita salida a internet (en VirtualBox se activa temporalmente el adaptador de red en modo Bridged).
+
+- Funciones disponibles: Desde la consola web se puede reiniciar el equipo, correr scripts, instalar/desinstalar software, desplegar parches y usar escritorio remoto (esta última función puede pedir verificación de identidad con MFA).
+
+- Aplicación de parches: Se seleccionan las actualizaciones faltantes del controlador de dominio, se configura el reinicio automático con un timeout de 1 hora y se lanzan con Run Now (también se pueden programar semanalmente).
+
+
+
+6. Reportes y documentación para auditorías
+
+- Qué mostrarle a un auditor o CISO: En la sección de Built-in reports de Action1 se pueden sacar plantillas listas de:
+
+  - IT Asset Management: endpoints administrados, resumen de hardware e inventario de software instalado.
+
+  - Patch Management y Vulnerabilidades: seguimiento de parches críticos y CVEs.
+
+- Entrega: Se exporta el reporte en HTML y se usa la opción de imprimir -> Guardar como PDF para archivarlo en una carpeta de auditorías y enviarlo por correo.
